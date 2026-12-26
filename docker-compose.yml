@@ -1,0 +1,29 @@
+services:
+
+  backend:
+    build: ./Backend
+    hostname: Backend-host
+    volumes:
+      - ./Backend:/app
+    ports:
+      - "8000:8000"
+    networks:
+      - ares-network
+
+  frontend:
+    build: ./Frontend
+    hostname: Frontend-host
+    volumes:
+      - ./Frontend:/app
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://Backend-host:8000/api
+    depends_on:
+      - backend
+    networks:
+      - ares-network
+
+networks:
+  ares-network:
+    driver: bridge
